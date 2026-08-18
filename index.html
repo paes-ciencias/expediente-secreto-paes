@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Expediente Secreto PAES · Ciencias</title>
+<style>
+:root{--bg:#07101d;--card:#0d1a2b;--card2:#111f33;--line:#203750;--text:#edf5ff;--muted:#9db0c5;--a:#55d8c8;--b:#8c7cff;--ok:#55d98a;--bad:#ff697a;--warn:#ffd166}
+*{box-sizing:border-box}body{margin:0;color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;background:radial-gradient(circle at 10% 0%,#132b43 0,#07101d 45%,#050b14 100%);min-height:100vh}
+button,select{font:inherit}button{cursor:pointer;color:var(--text);background:#12243a;border:1px solid #2a4663;border-radius:12px;padding:11px 15px;transition:.15s}button:hover{border-color:var(--a);transform:translateY(-1px)}button.primary{border:0;background:linear-gradient(135deg,#27bca8,#7066ff);font-weight:800}
+.wrap{width:min(1250px,94%);margin:auto}.top{display:flex;justify-content:space-between;align-items:center;padding:24px 0 16px;gap:18px}.logo{font-size:22px;font-weight:900;letter-spacing:.3px}.logo span{color:var(--a)}.small{color:var(--muted);font-size:13px}
+.card{background:rgba(13,26,43,.94);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 18px 55px #0005}.hero{padding:34px}.hero h1{font-size:clamp(30px,5vw,52px);margin:6px 0 10px}.hero p{color:#bdcbda;max-width:760px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.tile{text-align:left;min-height:120px}.tile .ico{font-size:26px}.tile b{display:block;font-size:18px;margin:7px 0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{display:flex;justify-content:space-between;align-items:center;gap:15px}.tag{display:inline-block;padding:6px 9px;border-radius:99px;background:#18324b;color:#a5eee5;font-size:12px;margin:2px}.hidden{display:none!important}
+.panel{background:#091625;border:1px solid #1b3047;border-radius:15px;padding:16px}.question{font-size:22px;line-height:1.5;margin:22px 0}.context{line-height:1.6;color:#c7d5e3;border-left:3px solid var(--a)}.opts{display:grid;gap:10px}.opt{text-align:left;font-size:15px;line-height:1.4}.opt.correct{background:#103523;border-color:var(--ok)}.opt.wrong{background:#381923;border-color:var(--bad)}.opt.dim{opacity:.32}
+.progress{height:8px;border-radius:99px;background:#08111e;overflow:hidden;margin:13px 0}.bar{height:100%;background:linear-gradient(90deg,var(--a),var(--b));width:0}.stat{background:#091625;border:1px solid #1b3047;border-radius:15px;padding:16px}.stat b{font-size:27px;display:block;margin-top:5px}.feedback{line-height:1.65;margin-top:16px}.feedback.ok{border-left:3px solid var(--ok)}.feedback.bad{border-left:3px solid var(--bad)}
+.filter{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:10px}select{width:100%;background:#12243a;color:var(--text);border:1px solid #2a4663;border-radius:12px;padding:11px}
+.table{width:100%;border-collapse:collapse}.table td,.table th{padding:10px;border-bottom:1px solid #1c3147;text-align:left}.meter{height:8px;background:#08111e;border-radius:99px;overflow:hidden}.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--b))}
+.timer{font-variant-numeric:tabular-nums;color:var(--warn);font-weight:800}.toast{position:fixed;right:20px;bottom:20px;background:#13243a;border:1px solid #2d4965;padding:13px 16px;border-radius:12px;display:none}
+@media(max-width:850px){.grid,.grid3{grid-template-columns:1fr 1fr}.filter{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.grid,.grid3,.grid2,.filter{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.hero{padding:23px}.question{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div><div class="logo">🔬 EXPEDIENTE <span>SECRETO PAES</span></div><div class="small">Dashboard de entrenamiento · Ciencias</div></div>
+  <div class="row"><span class="tag">🧬 Biología</span><span class="tag">⚗️ Química</span><span class="tag">⚡ Física</span></div>
+</header>
+
+<section id="home" class="card hero">
+<h1>Entrena. Analiza. Mejora.</h1>
+<p>Un espacio de práctica PAES donde cada respuesta alimenta tu perfil de desempeño. Selecciona una misión o construye una práctica personalizada por asignatura, eje y habilidad.</p>
+<div class="grid" style="margin-top:24px">
+<button class="tile" onclick="quick('TODOS')"><span class="ico">🧪</span><b>Entrenamiento mixto</b><span class="small">Todas las asignaturas</span></button>
+<button class="tile" onclick="quick('Biología')"><span class="ico">🧬</span><b>Biología</b><span class="small">Célula · ambiente</span></button>
+<button class="tile" onclick="quick('Química')"><span class="ico">⚗️</span><b>Química</b><span class="small">Átomos · soluciones</span></button>
+<button class="tile" onclick="quick('Física')"><span class="ico">⚡</span><b>Física</b><span class="small">Ondas · electricidad</span></button>
+</div>
+</section>
+
+<section id="setup" class="card hidden" style="margin-top:16px">
+<div class="between"><div><h2 style="margin:0">🎯 Diseña tu misión</h2><span class="small">Elige exactamente qué quieres practicar.</span></div><button onclick="goHome()">Inicio</button></div>
+<div class="filter" style="margin-top:20px">
+<select id="fSubject" onchange="refreshFilters()"><option>Todos</option><option>Biología</option><option>Química</option><option>Física</option></select>
+<select id="fAxis"><option>Todos los ejes</option></select>
+<select id="fSkill"><option>Todas las habilidades</option></select>
+<select id="fMode"><option>Práctica</option><option>Ensayo</option><option>Desafío</option></select>
+</div>
+<div class="grid3" style="margin-top:15px">
+<div class="stat">Preguntas disponibles<b id="available">0</b></div>
+<div class="stat">Cantidad de preguntas<select id="count" style="margin-top:8px"><option value="5">5</option><option value="10">10</option><option value="20">20</option><option value="all">Todas</option></select></div>
+<div class="stat">Tiempo <b id="timeLabel">Libre</b></div>
+</div>
+<button class="primary" style="margin-top:18px" onclick="startCustom()">🚀 Iniciar misión</button>
+</section>
+
+<section id="game" class="card hidden" style="margin-top:16px">
+<div class="between"><div><span id="gSubject" class="tag"></span><span id="gAxis" class="tag"></span><span id="gSkill" class="tag"></span></div><div>⭐ <b id="gScore">350</b> · 🔥 <b id="gStreak">0</b> · <span id="timer" class="timer"></span></div></div>
+<div class="progress"><div id="gBar" class="bar"></div></div>
+<div class="between"><span id="gCounter" class="small"></span><button onclick="finish()">Terminar misión</button></div>
+<div id="gContext" class="panel context" style="margin-top:18px"></div>
+<div id="gQuestion" class="question"></div>
+<div id="gOptions" class="opts"></div>
+<div id="gFeedback" class="panel feedback hidden"></div>
+<div class="between" style="margin-top:16px"><button onclick="hint()">💡 Pista</button><button id="nextBtn" class="primary hidden" onclick="next()">Siguiente →</button></div>
+</section>
+
+<section id="results" class="hidden" style="margin-top:16px">
+<div class="card">
+<div class="between"><div><h2 style="margin:0">🏆 Informe de misión</h2><span id="rank" class="tag"></span></div><button onclick="goHome()">Nueva misión</button></div>
+<div class="grid3" style="margin-top:18px"><div class="stat">Puntaje<b id="rScore">0</b></div><div class="stat">Rendimiento<b id="rAcc">0%</b></div><div class="stat">Correctas<b id="rCorrect">0/0</b></div></div>
+<div class="grid2" style="margin-top:14px">
+<div class="card"><h3>📊 Por asignatura</h3><div id="bySubject"></div></div>
+<div class="card"><h3>🎯 Por habilidad</h3><div id="bySkill"></div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>❌ Revisión de errores</h3><div id="errors"></div></div>
+</div>
+</section>
+
+<section id="review" class="card hidden" style="margin-top:16px">
+<div class="between"><h2 style="margin:0">📚 Banco y filtros</h2><button onclick="goHome()">Inicio</button></div>
+<p class="small">Esta vista permite explorar las preguntas cargadas en el dashboard.</p>
+<table class="table"><thead><tr><th>ID</th><th>Asignatura</th><th>Eje</th><th>Habilidad</th></tr></thead><tbody id="bank"></tbody></table>
+</section>
+</div>
+<div id="toast" class="toast"></div>
+
+<script>
+const QUESTIONS=[{"id": "EXP-BIO-101", "subject": "Biología", "axis": "Célula y Herencia", "skill": "Procesar e interpretar evidencias", "context": "En un estudio sobre el ciclo celular y cáncer, se analiza el efecto de una droga X sobre cultivos de fibroblastos humanos. La droga X destruye las fibras del huso mitótico durante la división celular.", "question": "¿En qué etapa del ciclo celular quedarán detenidas la mayoría de las células tratadas con la droga X?", "options": ["Interfase (Fase S), impidiendo la replicación del ADN.", "Metafase de la mitosis, impidiendo la alineación y separación de cromátidas hermanas.", "Citocinesis, impidiendo la formación del anillo contráctil de actina.", "G0, retornando a un estado latente no proliferativo."], "correct": 1, "explanation": "El huso mitótico (microtúbulos) se ensambla para alinear los cromosomas en la placa ecuatorial durante la metafase y separarlos en anafase. Al inhibir el huso con la droga X, las células no pueden superar el punto de control de metafase.", "distractors": "Opción A: Incorrecto. La duplicación del ADN ocurre en Interfase sin requerir huso. | Opción C: Incorrecto. La citocinesis usa actina y miosina. | Opción D: Incorrecto. G0 es estado diferenciado."}, {"id": "EXP-BIO-102", "subject": "Biología", "axis": "Organismo y Medio Ambiente", "skill": "Evaluar", "context": "Se introdujo una especie invasora de pez carnívoro en un lago nativo. Tras 5 años, la biomasa del fitoplancton aumentó 300%, mientras que los peces nativos herbívoros disminuyeron 80%.", "question": "¿Cuál es la explicación ecológicamente válida para el aumento drástico del fitoplancton?", "options": ["El pez invasor aumentó la tasa fotosintética del fitoplancton mediante la excreción de nitrógeno.", "Cascada trófica: la reducción de peces herbívoros disminuyó la presión de consumo sobre el fitoplancton.", "El fitoplancton mutó para volverse resistente a los peces nativos herbívoros.", "El pez invasor se alimentó directamente del fitoplancton estimulando su crecimiento."], "correct": 1, "explanation": "Cascada trófica top-down: el depredador tope (pez invasor) diezma la población de consumidores primarios (herbívoros), liberando al fitoplancton de su presión de consumo y provocando su explosión demográfica.", "distractors": "Opción A: Incorrecto. La excreción no explica un cambio de 300% frente a caída de 80% en herbívoros. | Opción C: Incorrecto. Las mutaciones no surgen súbitamente en toda la población. | Opción D: Incorrecto. La depredación reduce la biomasa."}, {"id": "EXP-QUI-201", "subject": "Química", "axis": "Estructura Atómica y Tabla Periódica", "skill": "Observar y plantear preguntas", "context": "Se analiza el elemento X ubicado en el Período 3 y Grupo 17 (VIIA) de la Tabla Periódica.", "question": "¿Cuáles son la configuración electrónica externa y el comportamiento químico característico de dicho elemento?", "options": ["3s² 3p⁵ y tiende a ganar 1 electrón formando un anión con carga -1 (Cloro).", "3s² 3p¹ y tiende a perder 3 electrones formando un catión +3 (Aluminio).", "2s² 2p⁵ y tiende a compartir 4 pares de electrones en enlaces covalentes.", "3s¹ y tiende a perder 1 electrón actuando como un metal alcalino altamente reactivo."], "correct": 0, "explanation": "Grupo 17 (Halógenos) en Período 3 implica 7 electrones de valencia en n=3 (3s² 3p⁵). Corresponde al Cloro (Z=17). Posee alta electronegatividad y tendencia a captar 1 e⁻ para formar el anión Cl⁻.", "distractors": "Opción B: Incorrecto. Grupo 13 (Aluminio). | Opción C: Incorrecto. Período 2 (Flúor). | Opción D: Incorrecto. Grupo 1 (Sodio)."}, {"id": "EXP-QUI-202", "subject": "Química", "axis": "Reacciones Químicas y Soluciones", "skill": "Planificar y conducir una investigación", "context": "Se requiere preparar 500 mL de una solución acuosa de NaOH (Masa molar = 40 g/mol) a una concentración de 0,2 Molar (mol/L).", "question": "¿Qué cantidad de masa de NaOH sólido se debe pesar en la balanza analítica?", "options": ["2,0 gramos", "4,0 gramos", "8,0 gramos", "20,0 gramos"], "correct": 1, "explanation": "Moles necesarios = Molaridad × Volumen(L) = 0,2 mol/L × 0,5 L = 0,1 mol de NaOH. Masa = 0,1 mol × 40 g/mol = 4,0 gramos.", "distractors": "Opción A: Incorrecto. Usó 250 mL. | Opción C: Incorrecto. Usó 1 Litro entero (8 g). | Opción D: Incorrecto. Multiplicó 0.5 * 40 erróneamente."}, {"id": "EXP-FIS-301", "subject": "Física", "axis": "Ondas y Luz", "skill": "Procesar e interpretar evidencias", "context": "Un rayo de luz monocromática viaja por el aire (índice n1 = 1,0) e ingresa oblicuamente a un bloque de vidrio (índice n2 = 1,5).", "question": "¿Qué ocurre con la velocidad de propagación, la frecuencia y la longitud de onda de la luz al ingresar al vidrio?", "options": ["La velocidad disminuye, la frecuencia se mantiene constante y la longitud de onda disminuye.", "La velocidad aumenta, la frecuencia aumenta y la longitud de onda se mantiene constante.", "La velocidad disminuye, la frecuencia disminuye y la longitud de onda aumenta.", "Tanto la velocidad como la longitud de onda se mantienen constantes."], "correct": 0, "explanation": "En la refracción, la frecuencia f NO cambia porque depende sólo de la fuente. Al pasar a un medio más denso (n=1.5), v disminuye (v = c/n). Como v = λ·f, al caer v con f constante, la longitud de onda λ disminuye.", "distractors": "Opción B: Incorrecto. La velocidad disminuye en medios ópticamente más densos. | Opción C: Incorrecto. La frecuencia no cambia. | Opción D: Incorrecto. La velocidad sí varía."}, {"id": "EXP-FIS-302", "subject": "Física", "axis": "Electricidad y Circuitos", "skill": "Evaluar", "context": "Se conectan tres resistencias iguales R1 = R2 = R3 = 6 Ω en paralelo a una batería ideal de 12 Volts.", "question": "¿Cuál es la resistencia equivalente del circuito y la corriente total suministrada por la batería?", "options": ["Resistencia equivalente = 2 Ω, Corriente total = 6 Amperes.", "Resistencia equivalente = 18 Ω, Corriente total = 0,67 Amperes.", "Resistencia equivalente = 6 Ω, Corriente total = 2 Amperes.", "Resistencia equivalente = 3 Ω, Corriente total = 4 Amperes."], "correct": 0, "explanation": "En paralelo: 1/Req = 1/6 + 1/6 + 1/6 = 3/6 → Req = 2 Ω. Ley de Ohm: I = V / Req = 12 V / 2 Ω = 6 Amperes.", "distractors": "Opción B: Incorrecto. Sumó en serie (18 Ω). | Opción C: Incorrecto. Consideró sólo 1 resistencia (6 Ω). | Opción D: Incorrecto. Asumió 2 resistencias en lugar de 3."}];
+let pool=[],pos=0,score=350,streak=0,correct=0,history=[],hintUsed=false,timerId=null,seconds=0,mode='Práctica';
+const $=id=>document.getElementById(id);
+function uniq(a){return [...new Set(a)]}
+function refreshFilters(){
+ const s=$('fSubject').value;
+ const qs=s==='Todos'?QUESTIONS:QUESTIONS.filter(q=>q.subject===s);
+ $('fAxis').innerHTML='<option>Todos los ejes</option>'+uniq(qs.map(q=>q.axis)).map(x=>`<option>${x}</option>`).join('');
+ $('fSkill').innerHTML='<option>Todas las habilidades</option>'+uniq(qs.map(q=>q.skill)).map(x=>`<option>${x}</option>`).join('');
+ updateAvailable();
+}
+function updateAvailable(){
+ let qs=filteredSetup();$('available').textContent=qs.length;
+}
+function filteredSetup(){
+ const s=$('fSubject').value,a=$('fAxis').value,k=$('fSkill').value;
+ return QUESTIONS.filter(q=>(s==='Todos'||q.subject===s)&&(a==='Todos los ejes'||q.axis===a)&&(k==='Todas las habilidades'||q.skill===k));
+}
+function show(id){['home','setup','game','results','review'].forEach(x=>$(x).classList.toggle('hidden',x!==id))}
+function goHome(){stopTimer();show('home')}
+function quick(s){$('fSubject').value=s==='TODOS'?'Todos':s;refreshFilters();show('setup')}
+function startCustom(){
+ let qs=filteredSetup(); if(!qs.length){toast('No hay preguntas con esos filtros.');return}
+ mode=$('fMode').value;let n=$('count').value;
+ qs=[...qs].sort(()=>Math.random()-.5); if(n!=='all')qs=qs.slice(0,+n);
+ pool=qs;pos=0;score=350;streak=0;correct=0;history=[];hintUsed=false;seconds=mode==='Desafío'?300:mode==='Ensayo'?900:0;
+ show('game');startTimer();load();
+}
+function load(){
+ const q=pool[pos];hintUsed=false;
+ $('gSubject').textContent=q.subject;$('gAxis').textContent=q.axis;$('gSkill').textContent='🎯 '+q.skill;
+ $('gCounter').textContent=`Pregunta ${pos+1} de ${pool.length}`;$('gBar').style.width=(pos/pool.length*100)+'%';
+ $('gContext').textContent=q.context;$('gQuestion').textContent=q.question;$('gFeedback').classList.add('hidden');$('nextBtn').classList.add('hidden');
+ $('gOptions').innerHTML=q.options.map((x,i)=>`<button class="opt" onclick="answer(${i},this)">${String.fromCharCode(65+i)}. ${x}</button>`).join('');
+ $('gScore').textContent=score;$('gStreak').textContent=streak;
+}
+function answer(i,btn){
+ if(document.querySelector('.opt.correct,.opt.wrong'))return;
+ const q=pool[pos],ok=i===q.correct;history.push({q,ok,choice:i});if(ok){correct++;streak++;score+=25+streak*5;btn.classList.add('correct')}else{streak=0;score=Math.max(100,score-15);btn.classList.add('wrong');document.querySelectorAll('.opt')[q.correct].classList.add('correct')}
+ document.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+ $('gFeedback').className='panel feedback '+(ok?'ok':'bad');$('gFeedback').innerHTML=`<b>${ok?'✅ RESPUESTA CORRECTA':'❌ RESPUESTA INCORRECTA'}</b><br><br><b>Explicación científica:</b> ${q.explanation}<br><br><span class="small"><b>Análisis de distractores:</b> ${q.distractors}</span>`;$('gFeedback').classList.remove('hidden');$('nextBtn').classList.remove('hidden');$('gScore').textContent=score;$('gStreak').textContent=streak;
+}
+function next(){pos++;if(pos>=pool.length)finish();else load()}
+function hint(){
+ if(hintUsed)return toast('Ya utilizaste la pista en esta pregunta.');
+ hintUsed=true;let q=pool[pos],ids=[0,1,2,3].filter(i=>i!==q.correct).sort(()=>Math.random()-.5).slice(0,2);ids.forEach(i=>document.querySelectorAll('.opt')[i].classList.add('dim'));toast('💡 Pista: vuelve al concepto central y elimina las alternativas que contradicen la explicación científica.');
+}
+function startTimer(){stopTimer();renderTime();if(seconds>0)timerId=setInterval(()=>{seconds--;renderTime();if(seconds<=0){stopTimer();finish()}},1000)}
+function stopTimer(){if(timerId){clearInterval(timerId);timerId=null}}
+function renderTime(){ $('timer').textContent=seconds?`⏱ ${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`:'⏱ Libre'}
+function finish(){
+ stopTimer();if(!history.length){goHome();return}show('results');renderResults();
+}
+function renderResults(){
+ let acc=Math.round(correct/history.length*100);$('rScore').textContent=score+' pts';$('rAcc').textContent=acc+'%';$('rCorrect').textContent=correct+'/'+history.length;
+ $('rank').textContent=acc>=90?'🏆 Investigador Élite':acc>=75?'🥇 Científico Avanzado':acc>=60?'🥈 Analista Científico':'🔬 En entrenamiento';
+ const subjects=uniq(history.map(x=>x.q.subject));$('bySubject').innerHTML=subjects.map(s=>metric(s,history.filter(x=>x.q.subject===s))).join('');
+ const skills=uniq(history.map(x=>x.q.skill));$('bySkill').innerHTML=skills.map(s=>metric(s,history.filter(x=>x.q.skill===s))).join('');
+ const errs=history.filter(x=>!x.ok);$('errors').innerHTML=errs.length?errs.map(x=>`<div class="panel" style="margin:8px 0"><b>${x.q.id} · ${x.q.subject}</b><br>${x.q.question}<br><span class="small">Clave: ${String.fromCharCode(65+x.q.correct)} · ${x.q.explanation}</span></div>`).join(''):'<p>🎉 No hubo errores en esta misión.</p>';
+}
+function metric(name,arr){let p=Math.round(arr.filter(x=>x.ok).length/arr.length*100);return `<div style="margin:12px 0"><div class="between"><span>${name}</span><b>${p}%</b></div><div class="meter"><i style="width:${p}%"></i></div></div>`}
+function toast(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}
+function showBank(){
+ $('bank').innerHTML=QUESTIONS.map(q=>`<tr><td>${q.id}</td><td>${q.subject}</td><td>${q.axis}</td><td>${q.skill}</td></tr>`).join('');show('review')
+}
+refreshFilters();
+</script>
+</body></html>
